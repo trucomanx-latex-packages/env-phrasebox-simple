@@ -1,0 +1,148 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{env-phrasebox-simple}
+\usepackage{lipsum}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+
+%opening
+\title{env-phrasebox-simple package}
+\author{Fernando Pujaico Rivera}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Creates an phrase box environment
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Install package}\label{sec:install}
+Put the env-phrasebox-simple.sty file in any of these locations
+\begin{itemize}
+\item Put the \texttt{env-phrasebox-simple.sty} file in the same path of main tex file.
+\item Execute the commmand:
+\begin{verbatim}
+kpsewhich -var-value=TEXMFHOME
+\end{verbatim}
+and this returns the path of local tex files. By example, if returns 
+\begin{verbatim}
+/home/username/texmf
+\end{verbatim}
+then, put the \texttt{env-phrasebox-simple.sty} file in the directory.
+\begin{verbatim}
+/home/username/texmf/tex/latex/env-phrasebox-simple/env-phrasebox-simple.sty
+\end{verbatim}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Load the package}
+To load the package use the next command in the preamble of main tex document.
+
+\begin{verbatim}
+\usepackage{env-phrasebox-simple}
+\end{verbatim}
+
+The command \texttt{usepackage} find the \texttt{env-phrasebox-simple.sty} file 
+in the directories listed in the Section \ref{sec:install}.
+By other side, if we locate the \texttt{env-phrasebox-simple.sty} file in
+\texttt{/some/path}, the we can load the package using the next command.
+
+\begin{verbatim}
+\usepackage{/some/path/env-phrasebox-simple}
+\end{verbatim}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using the package}
+They are shown some examples use of all macros in the package.\\
+
+The next code shows the use of \texttt{phrasebox} enviroment without title, or.
+\begin{verbatim}
+\begin{phrasebox}{}{Author name}
+\lipsum[1][1-3]
+\end{phrasebox}
+\end{verbatim}
+
+\begin{phrasebox}{}{Author name}
+\lipsum[1][1-3]
+\end{phrasebox}
+
+~\\
+
+The next code shows the use of \texttt{phrasebox} enviroment with title, or.
+\begin{verbatim}
+\begin{phrasebox}{Phrase with title}{Author name}
+\lipsum[1][1-3]
+\end{phrasebox}
+\end{verbatim}
+
+\begin{phrasebox}{Phrase with title}{Author name}
+\lipsum[1][1-3]
+\end{phrasebox}
+
+~\\
+
+The Phrase \ref{theo:A} shows the use of \texttt{phrasebox} enviroment with title and reference label.
+\begin{verbatim}
+\begin{phrasebox}{Phrase with title and reference}{Author name}
+\label{theo:A}
+\lipsum[1][1-3]
+\end{phrasebox}
+\end{verbatim}
+
+\begin{phrasebox}{Phrase with title and reference}{Author name}
+\label{theo:A}
+\lipsum[1][1-3]
+\end{phrasebox}
+
+
+
+\section{Customizing the enviroment}
+
+The Phrase \ref{theo:B} shows the use of \texttt{phrasebox} enviroment with 
+customizing parameters.
+\begin{verbatim}
+\SetEnvPhraseBoxSimplePreTitle{Elaboración}
+\SetEnvPhraseBoxSimpleFrameColor{blue!30!black}
+\SetEnvPhraseBoxSimpleBackColor{yellow!5}
+\SetEnvPhraseBoxSimpleTitleColor{white}
+\SetEnvPhraseBoxSimpleTitleBackColor{red!50!black}
+\SetEnvPhraseBoxSimpleTitleFont{\bfseries}
+\SetEnvPhraseBoxSimpleShowPreTitle{false}
+
+\begin{phrasebox}{Customized phrase}{Author name}
+\label{theo:B}
+\lipsum[1][1-3]
+\end{phrasebox}
+\end{verbatim}
+
+\SetEnvPhraseBoxSimplePreTitle{Elaboración}
+\SetEnvPhraseBoxSimpleFrameColor{blue!30!black}
+\SetEnvPhraseBoxSimpleBackColor{yellow!5}
+\SetEnvPhraseBoxSimpleTitleColor{white}
+\SetEnvPhraseBoxSimpleTitleBackColor{red!50!black}
+\SetEnvPhraseBoxSimpleTitleFont{\bfseries}
+\SetEnvPhraseBoxSimpleShowPreTitle{false}
+
+\begin{phrasebox}{Customized phrase}{Author name}
+\label{theo:B}
+\lipsum[1][1-3]
+\end{phrasebox}
+
+
+\section{Listing the enviroment}
+
+The next code shows the use of listing of the \texttt{phrasebox} environment;
+the listing is shown like  a non numbered section,
+this by the use of command \texttt{section*}.
+\begin{verbatim}
+\tcblistof[\section*]{\EnvPhraseBoxSimpleListingExt}{List of phrases}
+\end{verbatim}
+\tcblistof[\section*]{\EnvPhraseBoxSimpleListingExt}{List of phrases}
+
+
+
+
+\end{document}
