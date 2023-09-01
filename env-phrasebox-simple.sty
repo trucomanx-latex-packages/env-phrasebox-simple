@@ -30,13 +30,21 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %% defining variable
-\newlength{\EnvPhraseBoxSimpleThickness}
-\setlength{\EnvPhraseBoxSimpleThickness}{1.25mm}%{0.8mm}
+\def\EnvPhraseBoxSimpleFactorWidth{0.5}
 
-\newbool{EnvPhraseBoxSimpleShowPreTitle}
-\booltrue{EnvPhraseBoxSimpleShowPreTitle}
+%%
+\newlength{\EnvPhraseBoxSimpleRuleThickness}
+\setlength{\EnvPhraseBoxSimpleRuleThickness}{1pt}
+\newcommand{\SetEnvPhraseBoxSimpleRuleThickness}[1]{\setlength{\EnvPhraseBoxSimpleRuleThickness}{#1}}%
+
+%%
+\newlength{\EnvPhraseBoxSimpleBoxArc}
+\setlength{\EnvPhraseBoxSimpleBoxArc}{8pt}
+\newcommand{\SetEnvPhraseBoxSimpleBoxArc}[1]{\setlength{\EnvPhraseBoxSimpleBoxArc}{#1}}%
 
 %define Show pretitle
+\newbool{EnvPhraseBoxSimpleShowPreTitle}
+\booltrue{EnvPhraseBoxSimpleShowPreTitle}
 \newcommand{\SetEnvPhraseBoxSimpleShowPreTitle}[1]{\setbool{EnvPhraseBoxSimpleShowPreTitle}{#1}}%
 
 
@@ -52,9 +60,6 @@
 \newcommand{\EnvPhraseBoxSimplePreTitle}{Phrase}
 \newcommand{\SetEnvPhraseBoxSimplePreTitle}[1]{\renewcommand{\EnvPhraseBoxSimplePreTitle}{#1}}%
 
-%% Define the frame color of enviroment
-\newcommand{\EnvPhraseBoxSimpleFrameColor}{black}
-\newcommand{\SetEnvPhraseBoxSimpleFrameColor}[1]{\renewcommand{\EnvPhraseBoxSimpleFrameColor}{#1}}%
 
 %% Define the backaground body text color
 \newcommand{\EnvPhraseBoxSimpleBackColor}{gray!5}
@@ -72,12 +77,6 @@
 %% Define the tile font 
 \newcommand{\EnvPhraseBoxSimpleTitleFont}{\bfseries}
 \newcommand{\SetEnvPhraseBoxSimpleTitleFont}[1]{\renewcommand{\EnvPhraseBoxSimpleTitleFont}{#1}}%
-
-%% Define Left width
-\newcommand{\SetEnvPhraseBoxSimpleThickness}[1]%
-{
-    \setlength{\EnvPhraseBoxSimpleThickness}{#1}
-}%
 
 
 %% Warning: These variables dont have \Set... method
@@ -105,9 +104,12 @@
 {phrasebox}%
 [2]%
 {
-  tile,
+  tile,%elimina borde, colframe
   title={#1},
   center title,
+  flush right,
+  rounded corners=all,
+  arc=\EnvPhraseBoxSimpleBoxArc,
   %detach title,
   coltitle=\EnvPhraseBoxSimpleTitleColor,
   colbacktitle=\EnvPhraseBoxSimpleTitleBackColor,
@@ -117,14 +119,14 @@
   %breakable,%pad at break=1mm,
   %enhanced,
   colback=\EnvPhraseBoxSimpleBackColor,
-  colframe=\EnvPhraseBoxSimpleFrameColor,
-  %leftrule=\EnvPhraseBoxSimpleThickness,
-  %rightrule=\EnvPhraseBoxSimpleThickness,
-  toprule=\EnvPhraseBoxSimpleThickness,  bottomrule=\EnvPhraseBoxSimpleThickness,
-  %drop fuzzy shadow=black,
-  extras unbroken and first={borderline north={0.5mm}{0.5mm}{\EnvPhraseBoxSimpleFrameColor,decoration={zigzag,amplitude=0.5mm},decorate}},
-  extras unbroken and last={borderline south={0.5mm}{0.5mm}{\EnvPhraseBoxSimpleFrameColor,decoration={zigzag,amplitude=0.5mm},decorate}},
-  width=\linewidth,
+  %
+  %% colframe=red,   %% Dont work because tile option
+  %% leftrule=2pt,   %% Dont work because tile option
+  %% rightrule=2pt,  %% Dont work because tile option
+  %% toprule=2pt,    %% Dont work because tile option
+  %% bottomrule=2pt, %% Dont work because tile option
+  %
+  width=\EnvPhraseBoxSimpleFactorWidth\linewidth,
   code={
     \ifbool{EnvPhraseBoxSimpleShowPreTitle}
     {
@@ -144,7 +146,14 @@
         %
     }
     {%% 
-    \tcbset{after upper={\\{  \mbox{} \hfill #2}}} %% text
+    \tcbset{%
+        after upper={%
+            \vspace{-1ex}
+            \par\noindent%
+            \rule{\textwidth}{\EnvPhraseBoxSimpleRuleThickness}
+            \begin{flushright}\vspace{-2ex}#2\end{flushright}
+        }
+    } %% text
     }
   %
   },
